@@ -37,7 +37,10 @@
 
 # Unity YAML files
 *.anim                  unity-yaml
-*.asset                 -text
+*.asset                 unity-yaml
+# Exclude terrain assets from text, merge, and diff to prevent merge conflicts and issues with large binary files
+Assets/Art/Terrain/**/*.asset -text -merge -diff
+*.brush                 unity-yaml
 *.brush                 unity-yaml
 *.controller            unity-yaml
 *.flare                 unity-yaml
