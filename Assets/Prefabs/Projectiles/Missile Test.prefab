@@ -171,7 +171,7 @@ MonoBehaviour:
   proximityRadius: 5
   speed: 125
   turnTime: 1
-  damage: 50
+  damage: 500
   explosionRadius: 10
   lifetime: 10
   deploymentDelay: 0.025
