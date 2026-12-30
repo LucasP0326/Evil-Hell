@@ -14,6 +14,12 @@ public class BulletController : MonoBehaviour
     public PlaneController planeController; // Reference to the PlaneController script
     public Transform frontPivot; // Reference to the front pivot of the bullet for orientation
 
+    [Header("Effects")]
+    public GameObject impactEffectPrefab; // Prefab for the impact effect
+    public float impactEffectDuration = 0.25f; // Duration for which the impact effect should last
+    public float impactEffectStartScale = 1f; // Scale of the impact effect
+    public float impactEffectEndScale = 1.5f; // Scale of the impact effect
+
     [Header("Bullet Properties")]
     public BulletType bulletType;
     public float bulletDamage = 10f;
@@ -109,6 +115,25 @@ public class BulletController : MonoBehaviour
             hitPlane.TakeDamage(bulletDamage);
         }
 
+        // Instantiate the impact effect at the collision point
+        if (impactEffectPrefab != null)
+        {
+            GameObject impactEffect = Instantiate(impactEffectPrefab, transform.position, Quaternion.identity);
+            ExplosionController explosionController = impactEffect.GetComponent<ExplosionController>();
+            if (explosionController != null)
+            {
+                explosionController.Initialize(impactEffectStartScale, impactEffectEndScale, impactEffectDuration);
+            }
+            else
+            {
+                Debug.LogWarning(
+                    $"Impact effect prefab '{impactEffectPrefab.name}' has no ExplosionController; applying scale and duration directly.",
+                    impactEffectPrefab);
+                impactEffect.transform.localScale = Vector3.one * impactEffectStartScale;
+                Destroy(impactEffect, impactEffectDuration);
+            }
+        }
+        
         Destroy(gameObject);
     }
 

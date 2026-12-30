@@ -160,6 +160,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MissileController
   planeController: {fileID: 0}
+  impactEffectPrefab: {fileID: 4758709751158052801, guid: 6f8284c811ea57c449114c91fbcfd470, type: 3}
+  impactEffectDuration: 0.5
+  impactEffectStartScale: 3
+  impactEffectEndScale: 10
   target: {fileID: 0}
   isDeployed: 0
   missileType: 0

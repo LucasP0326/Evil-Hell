@@ -13,6 +13,12 @@ public class MissileController : MonoBehaviour
     [Header("References")]
     public PlaneController planeController;
 
+    [Header("Effects")]
+    public GameObject impactEffectPrefab; // Prefab for the impact effect
+    public float impactEffectDuration = 1f; // Duration for which the impact effect should last
+    public float impactEffectStartScale = 3f; // Scale of the impact effect
+    public float impactEffectEndScale = 8f; // Scale of the impact effect
+
     [Header("Missile Properties")]
     public GameObject target;
     public bool isDeployed = false;
@@ -173,6 +179,25 @@ public class MissileController : MonoBehaviour
             else if (plane != null)
             {
                 plane.TakeDamage(damage);
+            }
+        }
+
+        // Instantiate the impact effect at the collision point
+        if (impactEffectPrefab != null)
+        {
+            GameObject impactEffect = Instantiate(impactEffectPrefab, transform.position, Quaternion.identity);
+            ExplosionController explosionController = impactEffect.GetComponent<ExplosionController>();
+            if (explosionController != null)
+            {
+                explosionController.Initialize(impactEffectStartScale, impactEffectEndScale, impactEffectDuration);
+            }
+            else
+            {
+                Debug.LogWarning(
+                    $"Impact effect prefab '{impactEffectPrefab.name}' has no ExplosionController; applying scale and duration directly.",
+                    impactEffectPrefab);
+                impactEffect.transform.localScale = Vector3.one * impactEffectStartScale;
+                Destroy(impactEffect, impactEffectDuration);
             }
         }
 

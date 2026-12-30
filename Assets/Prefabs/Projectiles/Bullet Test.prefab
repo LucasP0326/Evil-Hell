@@ -270,6 +270,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BulletController
   planeController: {fileID: 0}
   frontPivot: {fileID: 3609751078025276848}
+  impactEffectPrefab: {fileID: 4758709751158052801, guid: 6f8284c811ea57c449114c91fbcfd470, type: 3}
+  impactEffectDuration: 0.1
+  impactEffectStartScale: 1
+  impactEffectEndScale: 1.5
   bulletType: 0
   bulletDamage: 10
   bulletSpeed: 10
